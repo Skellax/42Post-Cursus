@@ -1,0 +1,37 @@
+
+{% extends 'base.html.twig' %}
+     
+{% block title %}Register{% endblock %}
+
+{% block body %}
+{% include 'barNav.html.twig' %}
+<div class="container-form">
+    <h1>Register</h1>
+    <form method="post" action="{{ path('app_register_user') }}">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <div class="checkbox">
+            <label for="is_admin">Register as admin</label>
+            <input type="checkbox" id="is_admin" name="is_admin">
+            
+        </div>
+        <button type="submit">Register</button>
+        
+    </form>
+    <div class="login-link">
+        already registered ? <a href="{{ path('app_connexion') }}">login here</a>
+    </div>
+    {% for message in app.flashes('ERROR') %}
+        <div class="error-message">
+            <p style="color: red;">{{ message }}</p>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('SUCCESS') %}
+            <div class="success-message">
+                <p style="color: green;">{{ message }}</p>
+            </div>
+        {% endfor %}
+</div>
+{% endblock %}

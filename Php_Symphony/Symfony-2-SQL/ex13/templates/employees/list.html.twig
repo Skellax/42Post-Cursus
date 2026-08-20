@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employees List{% endblock %}
+
+{% block body %}
+<style>
+    .error-message { color: red;  background-color: #fdd; padding: 10px; margin-bottom: 20px; border: 1px solid red; }
+    .success-message { color: green;  background-color: #dfd; padding: 10px; margin-bottom: 20px; border: 1px solid green; }
+    .example-wrapper { margin: 1em auto; max-width: 1200px; width: 95%; font: 18px/1.5 sans-serif; }
+    .edit-link { color: orange; background-color: #ffd; box-shadow: 0 0 5px black;  text-decoration: none; padding: 5px 10px; border-radius: 5px;}
+    .delete-link { color: red; background-color: #fdd; box-shadow: 0 0 5px black;  text-decoration: none; padding: 5px 10px; border-radius: 5px;}
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f0f0f0; }
+    a { text-decoration: none; color: blue; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Employees List</h1>
+
+    {% if error_message is defined %}
+        <div class="error-message">{{ error_message }}</div>
+    {% endif %}
+
+    {% if success_message is defined %}
+        <div class="success-message">{{ success_message }}</div>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Birthdate</th>
+                <th>Active</th>
+                <th>Employed Since</th>
+                <th>Employed Until</th>
+                <th>Hours</th>
+                <th>Position</th>
+                <th>Salary</th>
+                <th>Manager</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for employee in employees %}
+                <tr>
+                    <td>{{ employee.id }}</td>
+                    <td>{{ employee.firstname }}</td>
+                    <td>{{ employee.lastname }}</td>
+                    <td>{{ employee.email }}</td>
+                    <td>{{ employee.birthdate|date('Y-m-d') }}</td>
+                    <td>{{ employee.active ? 'Yes' : 'No' }}</td>
+                    <td>{{ employee.employedSince|date('Y-m-d') }}</td>
+                    <td>{{ employee.employedUntil|date('Y-m-d') }}</td>
+                    <td>{{ employee.hours.value }}</td>
+                    <td>{{ employee.position.value }}</td>
+                    <td>{{ employee.salary }}</td>
+                    <td>{{ employee.employee ? employee.employee.firstname ~ ' ' ~ employee.employee.lastname : 'None' }}</td>
+                    <td>
+                        <a class="edit-link" href="{{ path('app_employees_editForm', {'id_employee': employee.id}) }}">Edit</a>
+                        <form action="{{ path('app_employees_delete', {'id_employee': employee.id}) }}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this employee?');">
+                            <button class="delete-link" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="5">No employees found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p><a href="{{ path('app_employees_addForm') }}">Add New Employee</a></p>
+
+    This list is generated from:
+    <ul>
+        <li>Your controller at <code>/var/www/symfony-sql/ex13/src/Controller/EmployeesController.php</code></li>
+        <li>Your template at <code>/var/www/symfony-sql/ex13/templates/employees/list.html.twig</code></li>
+    </ul>
+
+
+{% endblock %}

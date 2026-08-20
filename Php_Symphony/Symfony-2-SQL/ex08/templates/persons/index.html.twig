@@ -1,0 +1,59 @@
+<h1>Homepage</h1>
+
+<div style="display: flex; flex-direction: row; gap: 5px;">
+    <a href="{{ path('app_persons') }}">
+        <button>Create Table "persons"</button>
+    </a>
+
+    <a href="{{ path('app_add_columns_persons') }}">
+        <button>Add New Columns <strong>martial_status</strong> From "persons" Table</button>
+    </a>
+
+    <a href="{{ path('app_create_addresses') }}">
+        <button>Create New Table "addresses"</button>
+    </a>
+
+    <a href="{{ path('app_create_bank_accounts') }}">
+        <button>Create New Table "bank_accounts"</button>
+    </a>
+
+    <a href="{{ path('app_add_foreign_key_bank_accounts') }}">
+        <button>Add Foreign Key From "persons" To "bank_accounts" <strong>One to One</strong></button>
+    </a>
+
+    <a href="{{ path('app_add_foreign_key_addresses') }}">
+        <button>Add Foreign Key From "persons" To "addresses" <strong>One to Many</strong></button>
+    </a>
+</div>
+
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+
+{% if columns is defined %}
+    <h2>Table Structure:</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Null</th>
+                <th>Key</th>
+                <th>Default</th>
+                <th>Extra</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for column in columns %}
+            <tr>
+                <td>{{ column.Field }}</td>
+                <td>{{ column.Type }}</td>
+                <td>{{ column.Null }}</td>
+                <td>{{ column.Key }}</td>
+                <td>{{ column.Default ?? 'NULL' }}</td>
+                <td>{{ column.Extra }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

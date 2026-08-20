@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello SqlInjectionController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    .error-message { color: red;  background-color: #fdd; padding: 10px; margin-bottom: 20px; border: 1px solid red; }
+    a { display: inline-block; margin: 10px 0; padding: 10px 15px; background-color: blue; color: white; text-decoration: none; border-radius: 5px;}
+    a:hover { background-color: darkblue; }
+    span { font-weight: bold; }
+</style>
+
+<div class="example-wrapper">
+    <h1>SQL Injection Example</h1>
+
+    {% if error is defined %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+    <a href="{{ path('app_sql_injection_create_table') }}">Create "users" table</a>
+    <a href="{{ path('app_sql_injection_drop_table') }}">Drop "users" table</a>
+    <a href="{{ path('app_sql_injection_insert_user_form') }}">Insert test user</a>
+    <a href="{{ path('app_sql_login_form') }}">Login</a>
+    <br>
+    <p>Status table : <span>{{ status }}</span></p>
+</div>
+{% endblock %}

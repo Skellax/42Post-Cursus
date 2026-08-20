@@ -1,0 +1,19 @@
+<div class="posts-cards">
+{% for post in posts %}
+    <div class="post-card">
+    {% if id_connected_user %}
+        <h3>
+            <a href="{{ path('app_post_details', {'id': post.id}) }}" class="post-link">{{ post.title }}</a>
+        </h3>
+    {% else %}
+        <h3>{{ post.title }}</h3>
+    {% endif %}
+        <div class="post-footer">
+            <p class="post-like">Likes: {{ post.getLikeCount() }}</p>
+            <p class="post-dislike">Dislikes: {{ post.getDislikeCount() }}</p>
+                <p class="post-author">{{ post.author.username }} Reputation: {{ post.author.getReputation() }}</p>
+                <p class="post-date">{{ post.created|date('Y-m-d H:i') }}</p>
+        </div>
+    </div>
+{% endfor %}
+</div>

@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}List of Users{% endblock %}
+
+{% block body %}
+    <h1>List of Users</h1>
+
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Enable</th>
+                <th>Birthdate</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.enable ? 'Yes' : 'No' }}</td>
+                    <td>{{ user.birthdate ? user.birthdate|date('Y-m-d') : 'N/A' }}</td>
+                    <td>{{ user.address }}</td>
+                    <td><button onclick="location.href='{{ path('app_user_delete', {'id': user.id}) }}'">Delete</button>
+                    <button onclick="location.href='{{ path('app_user_edit', {'id': user.id}) }}'">Edit</button></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if message is defined %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+{% endblock %}

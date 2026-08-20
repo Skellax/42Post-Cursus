@@ -1,0 +1,219 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}symfony final{% endblock %}
+
+{% block body %}
+<div class="post-details">
+        <!-- Détails du post seront affichés ici en ajax -->
+</div>
+{% if app.session.get('user_id') is null %}
+    {% include 'login.html.twig'  %}
+{% else %}
+
+<div class="container" id="post-container">
+    <h1>{{ 'createPost'|trans }}</h1>
+    <form method="post" id="post-form" action="{{ path('app_post_create') }}">
+        <label for="title">{{ 'labelTitle'|trans }}</label>
+        <input type="text" name="title" placeholder="{{ 'placeholderTitle'|trans }}" required>
+        <label for="content">{{ 'labelContent'|trans }}</label>
+        <textarea name="content" placeholder="{{ 'placeholderContent'|trans }}" required></textarea>
+        <button type="submit">{{ 'submitButton'|trans }}</button>
+    </form>
+    <div id= 'json-response'>
+        <!-- JSON response will be displayed here -->
+    </div>
+</div>
+{% endif %}
+<!-- Liste des posts -->
+<div class= "container-lists">
+    <h2>Posts</h2>
+    <ul class="post-list">
+        {% for post in posts %}
+            <li data-id="{{ post.id }}">
+                <h3><a class= "post-title" data-id = "{{post.id}}"  href= "#">{{ post.title }}</a></h3>
+                <p><em>{{ post.created|date('Y-m-d') }}</em></p>
+            </li>
+        {% endfor %}
+        {% if posts|length == 0 %}
+            <li id="no-posts">{% trans %}noPostsAvailable{% endtrans %}</li>
+        {% endif %}
+    </ul>
+<script>
+    //Gestion websocket pour les notifications en temps réel
+    const ws = new WebSocket('ws://localhost:8080/posts');
+
+    ws.onopen = () => {
+        console.log('WebSocket connection established');
+    };
+
+    ws.onerror = (error) => {
+        console.error('WebSocket error:', error);
+    };
+
+    ws.onmessage = (event) => {
+        console.log('WebSocket message received:', event.data);
+        const data = JSON.parse(event.data);
+        if (data.type === 'new_post') {
+            const existingPost = document.querySelector(`.post-list li[data-id="${data.id}"]`);
+            if (existingPost) {
+                return;
+            }
+
+            const postList = document.querySelector('.post-list');
+            const newPost = document.createElement('li');
+            newPost.dataset.id = data.id;
+            newPost.innerHTML = `
+                <h3><a class="post-title" data-id="${data.id}" href="#">${data.title}</a></h3>
+                <p><em>${data.created}</em></p>
+            `;
+            postList.appendChild(newPost);
+            const noPostsElement = document.querySelector('#no-posts');
+            if (noPostsElement) {
+                noPostsElement.remove();
+            }
+        }
+        else if (data.type === 'delete_post') {
+            console.log("Post deleted with ID:", data.id);
+            const postElement = document.querySelector(`.post-list li[data-id="${data.id}"]`);
+            if (postElement) {
+                postElement.remove();
+                const postDetails = document.querySelector('.post-details');
+                if (postDetails.dataset.id === String(data.id)) {
+                    postDetails.dataset.id = '';
+                    postDetails.innerHTML = '';
+                }
+                const noPostsElement = document.querySelector('#no-posts');
+                if (!document.querySelector('.post-list li') && !noPostsElement) {
+                    const postList = document.querySelector('.post-list');
+                    postList.innerHTML = `<li id="no-posts">{{ 'noPostsAvailable'|trans }}</li>`;
+                }
+            }
+        }
+    };
+
+    ws.onclose = () => {
+        console.log('WebSocket connection closed');
+    };
+
+
+    // Gestion AJAX pour creation, affichage details et suppression de posts
+    const postForm = document.querySelector('#post-form');
+    postForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        console.log("Form submitted");
+
+        const formdata = new FormData(e.target);
+
+        const response = await fetch('{{ path("app_post_create") }}', {
+            method: 'POST',
+            body: formdata
+        });
+
+        const result = await response.json();
+
+        //si pas de websocket connecte, on ajoute le post en ajax
+        if (result.success)
+        {
+            if (ws.readyState !== WebSocket.OPEN) {
+                if (result.success) {
+                    const postList = document.querySelector('.post-list');
+                    const newPost = document.createElement('li');
+                    newPost.dataset.id = result.id;
+                    newPost.innerHTML = `
+                        <h3><a class="post-title" data-id="${result.id}" href="#">${result.title}</a></h3>
+                        <p><em>${result.created}</em></p>
+                    `;
+                    postList.appendChild(newPost);
+                    const noPostsElement = document.querySelector('#no-posts');
+                    if (noPostsElement) {
+                        noPostsElement.remove();
+                    }
+                }
+            }
+            const jsonResponse = document.querySelector('#json-response');
+            // on vide les champs du formulaire
+            const postForm = document.querySelector('#post-form');
+            postForm.reset();
+            jsonResponse.classList.remove('error');
+            jsonResponse.classList.add('success');
+            jsonResponse.textContent = result.success;
+            e.target.reset();
+        } else {
+            const jsonResponse = document.querySelector('#json-response');
+            jsonResponse.classList.remove('success');
+            jsonResponse.classList.add('error');
+            jsonResponse.textContent = result.error;
+            e.target.reset();
+        }
+    });
+    document.addEventListener('click', async (e) => {
+        const clickedPostTitle = e.target.closest('.post-title');
+        const clickedDeleteButton = e.target.closest('.delete-post');
+
+        if (clickedPostTitle) {
+            e.preventDefault();
+            const postId = clickedPostTitle.dataset.id;
+            const response = await fetch(`{{ path('app_show_details', {'id': 'POST_ID'}) }}`.replace('POST_ID', postId));
+            const result = await response.json();
+
+
+
+
+            const postDetails = document.querySelector('.post-details');
+            postDetails.dataset.id = postId;
+            postDetails.innerHTML = `
+                <h2>${result.title}</h2>
+                <div>
+                    <p>${result.content}</p>
+                    <p><em>${result.created}</em></p>
+                    ${result.canDelete ? `<button class="delete-post" data-id="${postId}">{{ 'deleteButton'|trans }}</button>` : ''}
+                </div>
+            `;        
+        }
+        else if (clickedDeleteButton) {
+            e.preventDefault();
+            if (!confirm("{{ 'deleteConfirmation'|trans }}")) {
+                return;
+            } else {
+                const postId = clickedDeleteButton.dataset.id;
+                const response = await fetch(`{{ path('app_post_delete', {'id': 'POST_ID'}) }}`.replace('POST_ID', postId), {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+
+                
+
+                if (result.success) {
+                    //si pas de websocket connecte, on supprime le post en ajax
+                    if (ws.readyState !== WebSocket.OPEN) {
+                        const postElement = document.querySelector(`.post-list li[data-id="${postId}"]`);
+                        if (postElement) {
+                            postElement.remove();
+                            const postDetails = document.querySelector('.post-details');
+                            if (postDetails.dataset.id === String(postId)) {
+                                postDetails.dataset.id = '';
+                                postDetails.innerHTML = '';
+                            }
+                            const noPostsElement = document.querySelector('#no-posts');
+                            if (!document.querySelector('.post-list li') && !noPostsElement) {
+                                const postList = document.querySelector('.post-list');
+                                postList.innerHTML = `<li id="no-posts">{{ 'noPostsAvailable'|trans }}</li>`;
+                            }
+                        }
+                    }          
+                    const jsonResponse = document.querySelector('#json-response');
+                    jsonResponse.classList.remove('error');
+                    jsonResponse.classList.add('success');
+                    jsonResponse.textContent = result.success;
+                } else {
+                    const jsonResponse = document.querySelector('#json-response');
+                    jsonResponse.classList.remove('success');
+                    jsonResponse.classList.add('error');
+                    jsonResponse.textContent = result.error;
+                }
+            }
+        }
+    });       
+</script>
+{% endblock %}

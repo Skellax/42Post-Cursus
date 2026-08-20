@@ -1,0 +1,129 @@
+body {
+    background-color: rgb(165, 161, 161);
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+h1 {
+    color: #333;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input[type="text"], input[type="password"], textarea {
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+label {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.container-lists {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.post-list {
+    list-style: none;
+    padding: 0;
+
+}
+
+.post-list li {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.post-list li h3 {
+    margin: 0;
+    color: #007BFF;
+    font-size: larger;
+}
+
+.post-list li p {
+    margin: 5px 0 0;
+    color: #555;
+    text-align: justify;
+}
+
+
+
+button {
+    padding: 10px;
+    background-color: #1b4c81;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error {
+    color: red;
+    background-color: #f8d7da;
+    padding: 10px;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+button.delete-post {
+    background-color: #dc3545;
+}
+
+.success {
+    color: green;
+    background-color: #d4edda;
+    padding: 10px;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+
+.post-details h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+.post-details div {
+    display: flex;
+    flex-direction: column;
+    margin: 10px auto;
+    max-width: 600px;
+    padding: 10px;
+    text-align: justify;
+}
+
+.post-details div p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.post-details div p em {
+    font-size: smaller;
+    color: #999;
+    margin-top: 10px;
+}

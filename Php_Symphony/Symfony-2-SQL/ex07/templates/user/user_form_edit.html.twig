@@ -1,0 +1,25 @@
+<h1>Edit User </h1>
+<form method="post" action="{{ path('app_user_update', {'id': user.id}) }}">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" value="{{ user.name }}" ><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" value="{{ user.email }}" ><br><br>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" value="{{ user.username }}" ><br><br>
+
+    <label for="enable">Enable:</label>
+    <input type="checkbox" id="enable" name="enable" {% if user.enable %}checked{% endif %}><br><br>
+
+    <label for="birthdate">Birthdate:</label>
+    <input type="date" id="birthdate" name="birthdate" value="{{ user.birthdate ? user.birthdate|date('Y-m-d') : '' }}" ><br><br>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" >{{ user.address }}</textarea><br><br>
+
+    <button type="submit">Update User</button>
+</form>
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}

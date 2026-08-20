@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello Ex03Controller!{% endblock %}
+
+{% block body %}
+<h1 style="text-align: center; margin-top: 2em;">Ex03 - Twig Extensions</h1>
+<div style="margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif;
+box-shadow: 0 0 1em rgba(0, 0, 0, 0.1); padding: 2em; border-radius: 1em;">
+    <h2>Sans filtres  </h2>
+    <ul style="margin: 0 0 1em 2em; padding: 0; list-style-type: disc;">
+        <li>{{ 'ex03.hello'|trans }}</li>
+        <li>{{ 'ex03.rayman'|trans }}</li>
+        <li>{{ 'ex03.message'|trans }}</li>
+    </ul>
+    <h2>Avec le filtre upperCaseWords </h2>
+    <ul style="margin: 0 0 1em 2em; padding: 0; list-style-type: disc;">
+        <li>{{ 'ex03.hello'|trans|upperCaseWords }}</li>
+        <li>{{ 'ex03.rayman'|trans|upperCaseWords }}</li>
+        <li>{{ 'ex03.message'|trans|upperCaseWords }}</li>
+    </ul>
+    <h2>Avec le filtre countNumbers </h2>
+    <ul style="margin: 0 0 1em 2em; padding: 0; list-style-type: disc;">
+        <li>{{ countNumbers('ex03.hello'|trans) }}</li>
+        <li>{{ countNumbers('ex03.rayman'|trans) }}</li>
+        <li>{{ countNumbers('ex03.message'|trans) }}</li>
+    </ul>
+</div>
+{% endblock %}

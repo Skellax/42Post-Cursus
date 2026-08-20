@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello Ex02Controller!{% endblock %}
+
+{% block body %}
+<h1 style="text-align: center; margin-top: 2em;">Ex02 - Internationalization</h1>
+<div style="margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif;">
+    <p style="margin: 0 0 1em 0;">{{ 'ex02.number'|trans({'%number%': number}) }}</p>
+    <p style="margin: 0 0 1em 0;">{{ 'ex02.count'|trans({'%count%': count}) }}</p>
+</div>
+{% endblock %}

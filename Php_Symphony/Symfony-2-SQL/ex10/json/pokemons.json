@@ -1,0 +1,61 @@
+{
+    "pokemons": [
+        {
+            "nom": "Bulbizarre",
+            "type": "Plante/Poison",
+            "poids": 6.9,
+            "taille": 0.7,
+            "talents": "Engrais/Chlorophylle"
+        },
+        {
+            "nom": "Herbizarre",
+            "type": "Plante/Poison",
+            "poids": 13.0,
+            "taille": 1.0,
+            "talents": "Engrais/Chlorophylle"
+        }, 
+        {
+            "nom": "Florizarre",
+            "type": "Plante/Poison",
+            "poids": 100.0,
+            "taille": 2.0,
+            "talents": "Engrais/Chlorophylle"
+        }, {
+            "nom": "Salamèche",
+            "type": "Feu",
+            "poids": 8.5,
+            "taille": 0.6,
+            "talents": "Brasier/Force Soleil"
+        }, {
+            "nom": "Reptincel",
+            "type": "Feu",
+            "poids": 19.0,
+            "taille": 1.1,
+            "talents": "Brasier/Force Soleil"
+        }, {
+            "nom": "Dracaufeu",
+            "type": "Feu/Vol",
+            "poids": 90.5,
+            "taille": 1.7,
+            "talents": "Brasier/Force Soleil"
+        }, {
+            "nom": "Carapuce",
+            "type": "Eau",
+            "poids": 9.0,
+            "taille": 0.5,
+            "talents": "Torrent/Cuvette"
+        }, {
+            "nom": "Carabaffe",
+            "type": "Eau",
+            "poids": 19.5,
+            "taille": 1.0,
+            "talents": "Torrent/Cuvette"
+        }, {
+            "nom": "Tortank",
+            "type": "Eau",
+            "poids": 85.5,
+            "taille": 1.6,
+            "talents": "Torrent/Cuvette"
+        }
+    ]
+}

@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Admin{% endblock %}
+
+{% block body %}
+{% include 'barNav.html.twig' %}
+<div class="container-admin">
+    <h2>User List</h2>
+    <div class="user-cards">
+        {% include 'user/tableUser.html.twig' %}
+    </div>
+    {% for message in app.flashes('ERROR') %}
+        <div class="error-message">
+            <p style="color: red;">{{ message }}</p>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('SUCCESS') %}
+            <div class="success-message">
+                <p style="color: green;">{{ message }}</p>
+            </div>
+    {% endfor %}
+</div>
+{% endblock %}

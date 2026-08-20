@@ -1,0 +1,25 @@
+<h1>Add new User </h1>
+<form method="post" action="{{ path('create_user') }}">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" required><br><br>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required><br><br>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required><br><br>
+
+    <label for="enable">Enable:</label>
+    <input type="checkbox" id="enable" name="enable"><br><br>
+
+    <label for="birthdate">Birthdate:</label>
+    <input type="date" id="birthdate" name="birthdate" required><br><br>
+
+    <label for="address">Address:</label>
+    <textarea id="address" name="address" required></textarea><br><br>
+
+    <button type="submit">Create User</button>
+</form>
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}

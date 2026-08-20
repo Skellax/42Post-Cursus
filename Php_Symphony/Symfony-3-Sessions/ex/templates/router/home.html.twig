@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}HOME{% endblock %}
+
+{% block body %}
+{% include 'barNav.html.twig' %}
+{% for message in app.flashes('ERROR') %}
+    <div class="error-message">
+        <p style="color: red;">{{ message }}</p>
+    </div>
+{% endfor %}
+{% for message in app.flashes('SUCCESS') %}
+        <div class="success-message">
+            <p style="color: green;">{{ message }}</p>
+        </div>
+{% endfor %}
+    <h1 style="text-align: center; margin-top: 50px; color: white;">Welcome to the Home Page!</h1>
+    {% if id_connected_user %}
+        {% include 'user/userCard.html.twig' %}
+        <button class="add-post-button">
+            <a href="{{ path('app_add_post_form') }}" style="color: white; text-decoration: none;">Add Post</a>
+        </button>
+    {% else %}
+        <div class = "anonymous-welcome">
+            <p>Welcome, {{ anonymous_name }}</p>
+            <p>Last request: {{ seconds_since_last_request }} seconds ago</p>
+        </div>
+    {% endif %}
+    <div class="posts-container">
+        <h2>Recent Posts</h2>
+        {% include 'posts/tablePosts.html.twig' %}
+    </div>
+        
+    
+    
+{% endblock %}

@@ -1,0 +1,37 @@
+<h1>Create Table</h1>
+
+<a href="{{ path('app_table_creator') }}">
+    <button>Create Table</button>
+</a>
+
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+
+{% if columns is defined %}
+    <h2>Table Structure:</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Null</th>
+                <th>Key</th>
+                <th>Default</th>
+                <th>Extra</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for column in columns %}
+            <tr>
+                <td>{{ column.Field }}</td>
+                <td>{{ column.Type }}</td>
+                <td>{{ column.Null }}</td>
+                <td>{{ column.Key }}</td>
+                <td>{{ column.Default ?? 'NULL' }}</td>
+                <td>{{ column.Extra }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

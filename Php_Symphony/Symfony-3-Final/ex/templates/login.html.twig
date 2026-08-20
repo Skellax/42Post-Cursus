@@ -1,0 +1,32 @@
+<div class="container" id="login-container">
+    <h1>Login</h1>
+    <form method="post" id= "login-form">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+</div>
+<script>
+    document.querySelector('#login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formdata = new FormData(e.target);
+
+    const response = await fetch('{{ path("app_login") }}', {
+        method: 'POST',
+        body: formdata
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        window.location.reload();
+    } else {
+        alert("Invalid credentials");
+    }
+});
+</script>
+
+

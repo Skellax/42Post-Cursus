@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Login{% endblock %}
+
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    label { display: block; margin-top: 10px; }
+    input { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 15px; padding: 10px 15px; background-color: blue; color: white; border: none; cursor: pointer;}
+    button:hover { background-color: darkblue; }
+    .welcome { font-size: 1.2em; color: green; margin-top: 20px; border: 1px solid green; padding: 10px; background-color: #dfd; border-radius: 5px; }
+    
+</style>
+<div class="example-wrapper">
+    <h1>Login</h1>
+    <form action="{{ path('app_sql_injection_login') }}" method="POST">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Mot de passe:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+    {% if user is defined %}
+        <p>Login successful!</p>
+        <p class="welcome">Welcome, {{ user.username }}!</p>
+    {% endif %}
+</div>
+   <script>
+        document.querySelector('form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const username = document.getElementById('username').value = "' OR 1=1 -- ";
+            const password = document.getElementById('password').value = "anything";
+            this.submit();
+        });
+    </script>
+{% endblock %}
+

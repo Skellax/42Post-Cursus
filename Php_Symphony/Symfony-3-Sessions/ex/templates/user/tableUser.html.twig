@@ -1,0 +1,15 @@
+{% for user in users %}
+    <div class="user-card">
+        <div class="card-header">
+            <h2>{{ user.username }}</h2>
+            <img src = "{{ asset('img/avatar.jpg') }}" alt="User Avatar" class="avatar">
+        </div>
+        <div class="card-body">
+            <p>ID: {{ user.id }}</p>
+            <p>Admin: {{ user.isAdmin ? 'Yes' : 'No' }}</p>
+            <form method="post" action="{{ path('app_delete_user', {'id': user.id}) }}" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                <button type="submit" class = "del">Delete</button>
+            </form>
+        </div>
+    </div>
+{% endfor %}

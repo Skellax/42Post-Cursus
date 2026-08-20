@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Employee{% endblock %}
+
+{% block body %}
+<style>
+    .error-message { color: red;  background-color: #fdd; padding: 10px; margin-bottom: 20px; border: 1px solid red; }
+    .success-message { color: green;  background-color: #dfd; padding: 10px; margin-bottom: 20px; border: 1px solid green; }
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    label { display: block; margin-top: 10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; }
+    button { margin-top: 15px; padding: 10px 15px; background-color: blue; color: white; border: none; cursor: pointer;}
+    button:hover { background-color: darkblue; }
+</style>
+<div class="example-wrapper">
+    <h1>Edit Employee</h1>
+
+    {% if error_message is defined %}
+        <div class="error-message">{{ error_message }}</div>
+    {% endif %}
+
+    {% if success_message is defined %}
+        <div class="success-message">{{ success_message }}</div>
+    {% endif %}
+
+    <form action="{{ path('app_employees_edit', {'id_employee': employee.id}) }}" method="POST">
+        <label for="firstname">First Name:</label>
+        <input type="text" id="firstname" name="firstname" value="{{ employee.firstname }}" required>
+
+        <label for="lastname">Last Name:</label>
+        <input type="text" id="lastname" name="lastname" value="{{ employee.lastname }}" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" value="{{ employee.email }}" required>
+
+        <label for="birthdate">Birthdate:</label>
+        <input type="date" id="birthdate" name="birthdate" value="{{ employee.birthdate|date('Y-m-d') }}" required>
+
+        <label for="active">Active:</label>
+        <select id="active" name="active" required>
+            <option value="">Select...</option>
+            <option value="1" {% if employee.active %}selected{% endif %}>Yes</option>
+            <option value="0" {% if not employee.active %}selected{% endif %}>No</option>
+        </select>
+
+        <label for="employed_since">Employed Since:</label>
+        <input type="date" id="employed_since" name="employed_since" value="{{ employee.employedSince|date('Y-m-d') }}" required>
+
+        <label for="employed_until">Employed Until:</label>
+        <input type="date" id="employed_until" name="employed_until" value="{{ employee.employedUntil ? employee.employedUntil|date('Y-m-d') : '' }}" required>
+
+        <label for="hours">Hours:</label>
+        <select id="hours" name="hours" required>
+            <option value="">Select...</option>
+            {% for hour in hours %}
+                <option value="{{ hour.value }}" {% if employee.hours and employee.hours.value == hour.value %}selected{% endif %}>{{ hour.value }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="position">Position:</label>
+        <select id="position" name="position" required>
+            <option value="">Select...</option>
+            {% for position in positions %}
+                <option value="{{ position.value }}" {% if employee.position and employee.position.value == position.value %}selected{% endif %}>{{ position.value }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="salary">Salary:</label>
+        <input type="number" step="0.01" id="salary" name="salary" value="{{ employee.salary }}" required>
+
+        <label for="employee_id">Manager:</label>
+        <select id="employee_id" name="employee_id">
+            <option value="">Select...</option>
+            {% for manager in superiors %}
+                <option value="{{ manager.id }}" {% if employee.employee and employee.employee.id == manager.id %}selected{% endif %}>{{ manager.firstname }} {{ manager.lastname }} - {{ manager.position.value }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Update Employee</button>
+    </form>
+</div>
+{% endblock %}

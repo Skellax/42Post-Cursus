@@ -1,0 +1,84 @@
+<h1>Homepage</h1>
+
+<div style="display: flex; flex-direction: row; gap: 5px;">
+    <a href="{{ path('app_persons') }}">
+        <button>Create Table "persons"</button>
+    </a>
+
+    <a href="{{ path('app_add_columns_persons') }}">
+        <button>Add New Columns <strong>martial_status</strong> From "persons" Table</button>
+    </a>
+
+    <a href="{{ path('app_create_addresses') }}">
+        <button>Create New Table "addresses"</button>
+    </a>
+
+    <a href="{{ path('app_create_bank_accounts') }}">
+        <button>Create New Table "bank_accounts"</button>
+    </a>
+
+    <a href="{{ path('app_add_foreign_key_bank_accounts') }}">
+        <button>Add Foreign Key From "persons" To "bank_accounts" <strong>One to One</strong></button>
+    </a>
+
+    <a href="{{ path('app_add_foreign_key_addresses') }}">
+        <button>Add Foreign Key From "persons" To "addresses" <strong>One to Many</strong></button>
+    </a>
+
+    <a href="{{ path('app_sort_by_name') }}">
+        <button>Sort By Name</button>
+    </a>
+
+    <form method="get" action="{{ path('app_filter_by_birthdate') }}" style="display: inline-block;">
+        <input type="date" name="birthdate" required>
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+
+{% if persons is defined %}
+    <h2>Persons List:</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Username</th>
+                <th>Enable</th>
+                <th>Birthdate</th>
+                <th>Street</th>
+                <th>City</th>
+                <th>Postal Code</th>
+                <th>Country</th>
+                <th>Account Number</th>
+                <th>Account Holder</th>
+                <th>Balance</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for person in persons %}
+            <tr>
+                <td>{{ person.id }}</td>
+                <td>{{ person.name }}</td>
+                <td>{{ person.email }}</td>
+                <td>{{ person.username }}</td>
+                <td>{{ person.enable }}</td>
+                <td>{{ person.birthdate }}</td>
+                <td>{{ person.street }}</td>
+                <td>{{ person.city }}</td>
+                <td>{{ person.postal_code }}</td>
+                <td>{{ person.country }}</td>
+                <td>{{ person.account_number }}</td>
+                <td>{{ person.account_holder }}</td>
+                <td>{{ person.balance }}</td>
+                <td>{{ person.created_at }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}

@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello FileContentController!{% endblock %}
+
+{% block body %}
+<h1> Insert content from pokemons.json file into database </h1>
+<a href="{{ path('app_read_file_content') }}">
+    <button>Insert content</button>
+</a>
+{% if message is defined %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+{% if pokemonData is defined %}
+    <h2>Inserted Pokemons:</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Type</th>
+                <th>Poids</th>
+                <th>Taille</th>
+                <th>Talents</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pokemon in pokemonData %}
+            <tr>
+                <td>{{ pokemon.id }}</td>
+                <td>{{ pokemon.nom}}</td>
+                <td>{{ pokemon.type }}</td>
+                <td>{{ pokemon.poids }} kg </td>
+                <td>{{ pokemon.taille }} m</td>
+                <td>{{ pokemon.talents }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% if pokemonOrmData is defined %}
+    <h2>Inserted Pokemons (ORM):</h2>
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Type</th>
+                <th>Poids</th>
+                <th>Taille</th>
+                <th>Talents</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pokemon in pokemonOrmData %}
+            <tr>
+                <td>{{ pokemon.getId() }}</td>
+                <td>{{ pokemon.getNom() }}</td>
+                <td>{{ pokemon.getType() }}</td>
+                <td>{{ pokemon.getPoids() }} kg </td>
+                <td>{{ pokemon.getTaille() }} m</td>
+                <td>{{ pokemon.getTalents() }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+{% endblock %}

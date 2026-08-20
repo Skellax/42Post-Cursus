@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Post Details{% endblock %}
+
+{% block body %}
+{% include 'barNav.html.twig' %}
+
+
+{% set  has_voted = false %}
+{% if user_connected %}
+    {% for vote in post.votes %}
+        {% if vote.user.id == user_connected.id %}
+            {% set has_voted = true %}
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+<div class="post-details-container">
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.content }}</p>
+    <div class="post-meta">
+        <p class="post-author"><strong>Author:</strong> {{ post.author.username }}</p>
+        <p class="date"><strong>Created At:</strong> {{ post.created|date('Y-m-d H:i') }}</p>
+    </div>
+    {% if post.editedAt %}
+    <div class="post-meta">
+        <p class="post-author"><strong>Edited By:</strong> {{ post.editedBy }}</p>
+        <p class="date"><strong>Edited At:</strong> {{ post.editedAt|date('Y-m-d H:i') }}</p>
+    </div>
+    {% endif %}
+    <div class="vote-section">
+{% if (not has_voted and (user_connected.reputation >= 3)) or (user_connected.isAdmin and not has_voted) %}
+    <h3>Vote on this post</h3>
+    <form action="{{ path('app_vote', {'postId': post.id}) }}" method="post">
+        <button type="submit" name="type" value="like" class="btn btn-success"><img src="{{asset('img/like.svg')}}" alt="Like" width="20" height="20"></button>
+        {% if user_connected.reputation >= 6 or user_connected.isAdmin %}
+        <button type="submit" name="type" value="dislike" class="btn btn-danger"><img src="{{asset('img/dislike.svg')}}" alt="Dislike" width="20" height="20"></button>
+        {% endif %}
+    </form>
+    </div>
+{% elseif not has_voted %}
+    <p>You need at least 3 reputation points to vote on this post.</p>
+{% else %}
+    <p>You have already voted on this post.</p>
+{% endif %}
+{% if user_connected and (user_connected.id == post.author.id or user_connected.reputation >= 9 or user_connected.isAdmin) %}
+    <button class= "btn btn-primary" onclick=openEditForm()>
+        Edit Post
+    </button>
+{% endif %}
+</div>
+{% for message in app.flashes('ERROR') %}
+    <div class="error-message">
+        <p style="color: red;">{{ message }}</p>
+    </div>
+{% endfor %}
+{% for message in app.flashes('SUCCESS') %}
+        <div class="success-message">
+            <p style="color: green;">{{ message }}</p>
+        </div>
+    {% endfor %}
+
+
+
+    <form id="edit-post-form" action="{{ path('app_update_post', {'postId': post.id}) }}" method="post">
+        <h2>Edit Post</h2>
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" value="{{ post.title }}" required>
+        <label for="content">Content:</label>
+        <textarea id="content" name="content" cols="30" rows="10" required>{{ post.content }}</textarea>
+        <div class="edit-form-buttons">
+            <button type="submit" class="btn btn-success">Save Changes</button>
+            <button type="button" class="btn btn-secondary" onclick="closeEditForm()">Cancel</button>
+        </div>
+    </form>
+
+    <script>
+        function openEditForm() {
+            document.getElementById('edit-post-form').style.display = 'block';
+        }
+
+        function closeEditForm() {
+            document.getElementById('edit-post-form').style.display = 'none';
+        }
+    </script>
+
+{% endblock %}

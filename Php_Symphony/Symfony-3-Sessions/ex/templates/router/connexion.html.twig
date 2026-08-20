@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+{% include 'barNav.html.twig' %}
+<div class="container-form">
+    <h1>Connexion</h1>
+    <form method="post" action="{{ path('app_login') }}">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <button type="submit">Login</button>
+    </form>
+    <div class="register-link">
+        not registered ? <a href="{{ path('app_register') }}">register here</a>
+    </div>
+    {% for message in app.flashes('ERROR') %}
+        <div class="error-message">
+            <p style="color: red;">{{ message }}</p>
+        </div>
+    {% endfor %}
+    {% for message in app.flashes('SUCCESS') %}
+            <div class="success-message">
+                <p style="color: green;">{{ message }}</p>
+            </div>
+        {% endfor %}
+</div>
+{% endblock %}

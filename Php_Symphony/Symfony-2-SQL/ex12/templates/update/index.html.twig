@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Update Tables{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Update Tables</h1>
+    <a href="{{ path('app_update_tables') }}">
+        <button>Update Tables</button>
+    </a>
+    <a href="{{ path('app_sort_by_name') }}">
+        <button>Sort by Name</button>
+    </a>
+    <form method="get" action="{{ path('app_filter_by_birthdate') }}">
+        <label for="birthdate">Filter by Birthdate:</label>
+        <input type="date" id="birthdate" name="birthdate">
+        <button type="submit">Filter</button>
+    {% if message is defined %}
+        <p><strong>{{ message }}</strong></p>
+    {% endif %}
+    {% if persons is defined %}
+        <h2>Persons Table:</h2>
+        {% if persons is empty %}
+            <p>No records found.</p>
+        {% else %}
+            <table border="1" cellpadding="10" cellspacing="0">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Username</th>
+                    <th>Enable</th>
+                    <th>Birthdate</th>
+                    <th>Street</th>
+                    <th>City</th>
+                    <th>Postal Code</th>
+                    <th>Country</th>
+                    <th>Account Number</th>
+                    <th>Account Holder</th>
+                    <th>Balance</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in persons %}
+                    {% if person.addresses is empty %}
+                        <tr>
+                            <td>{{ person.id }}</td>
+                            <td>{{ person.name }}</td>
+                            <td>{{ person.email }}</td>
+                            <td>{{ person.username }}</td>
+                            <td>{{ person.enable ? 'Yes' : 'No' }}</td>
+                            <td>{{ person.birthdate|date('Y-m-d') }}</td>
+                            <td>N/A</td>
+                            <td>N/A</td>
+                            <td>N/A</td>
+                            <td>N/A</td>
+                            <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.accountNumber : 'N/A' }}</td>
+                            <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.accountHolder : 'N/A' }}</td>
+                            <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.balance : 'N/A' }}</td>
+                            <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.createdAt|date('Y-m-d H:i') : 'N/A' }}</td>
+                        </tr>
+                    {% else %}
+                        {% for address in person.addresses %}
+                            <tr>
+                                <td>{{ person.id }}</td>
+                                <td>{{ person.name }}</td>
+                                <td>{{ person.email }}</td>
+                                <td>{{ person.username }}</td>
+                                <td>{{ person.enable ? 'Yes' : 'No' }}</td>
+                                <td>{{ person.birthdate|date('Y-m-d') }}</td>
+                                <td>{{ address.street }}</td>
+                                <td>{{ address.city }}</td>
+                                <td>{{ address.postalCode }}</td>
+                                <td>{{ address.country }}</td>
+                                <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.accountNumber : 'N/A' }}</td>
+                                <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.accountHolder : 'N/A' }}</td>
+                                <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.balance : 'N/A' }}</td>
+                                <td>{{ person.bankAccountEx09 ? person.bankAccountEx09.createdAt|date('Y-m-d H:i') : 'N/A' }}</td>
+                            </tr>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
