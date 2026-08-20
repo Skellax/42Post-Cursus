@@ -4,4 +4,4 @@
 - [x] *dr_quine*: 125
 - [x] *Famine*: 121
 - [ ] *Unity*: still working
-- [ ] *Php_symphony*: still working
+- [x] *Php_symphony*: 100
