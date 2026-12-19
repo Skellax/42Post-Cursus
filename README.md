@@ -7,3 +7,4 @@
 - [x] *Php_symphony*: 100
 - [x] *Swifty_companions*: 110
 - [x] *Swifty_proteins*: 105
+- [x] *Camagru*: 116 
