@@ -1,0 +1,143 @@
+/* Styles pour TetrisSolo - harmonisés avec HomePage.css */
+
+@font-face {
+    font-family: 'TetrisFont';
+    src: url('../../public/font/Tetris.ttf') format('truetype');
+}
+
+.app-wrapper {
+    padding: 20px;
+    font-family: 'Arial', sans-serif;
+    color: #e6e6e6;
+}
+
+.tetris-solo {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(135deg, #000001 0%, #343333 100%);
+    padding-top: 30px;
+}
+
+.solo-header {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.solo-title {
+    font-size: 2.2rem;
+    font-family: 'TetrisFont', sans-serif;
+    margin: 0 0 6px 0;
+    color: #777;
+    text-shadow: 0 2px 6px rgba(255, 0, 1, 0.6);
+}
+
+.solo-subtitle {
+    margin: 0;
+    font-size: 1rem;
+    color: #cfcfcf;
+    font-weight: 400;
+}
+
+.solo-controls {
+    display: flex;
+    gap: 10px;
+    margin: 12px 0 18px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    padding: 10px 18px;
+    font-size: 1rem;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 110px;
+    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+
+/* orange = pause, vert = reprendre */
+
+.btn-pause {
+    background-color: #ff9800;
+}
+
+.btn-resume {
+    background-color: #4caf50;
+}
+
+.btn-back {
+    background-color: #6c757d;
+}
+
+.btn-restart {
+    background-color: #4caf50;
+    margin-top: 10px;
+}
+
+.pause-indicator {
+    font-size: 1.6rem;
+    color: #ff9800;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.game-over {
+    background-color: rgba(255, 0, 0, 0.06);
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    text-align: center;
+    border: 1px solid rgba(255, 0, 0, 0.12);
+    width: min(480px, 95%);
+}
+
+.game-over-title {
+    color: #777;
+    text-shadow: 0 2px 6px rgba(255, 0, 1, 0.6);
+    margin: 0 0 8px 0;
+    font-size: 1.4rem;
+    font-family: 'TetrisFont', sans-serif;
+}
+
+.player-container {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.solo-instructions {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    color: #cfcfcf;
+    text-align: center;
+    max-width: 800px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .solo-title {
+        font-size: 1.6rem;
+    }
+    .btn {
+        min-width: 90px;
+        padding: 9px 14px;
+    }
+    .game-over {
+        padding: 14px;
+    }
+}

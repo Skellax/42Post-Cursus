@@ -1,0 +1,232 @@
+@font-face {
+    font-family: 'TetrisFont';
+    src: url('../public/font/Tetris.ttf') format('truetype');
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #1a1a1a 0%, #3a3a3a 100%);
+    font-family: 'Arial', sans-serif;
+    color: #e6e6e6;
+}
+
+
+/* Container commun */
+
+.error-message,
+.game-full,
+.waiting-message,
+.game-over {
+    text-align: center;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 700px;
+    border-radius: 12px;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    color: #e6e6e6;
+}
+
+
+/* Erreur — thème sombre avec accents rouges */
+
+.error-message {
+    background: linear-gradient(135deg, #2b0000 0%, #3b1111 100%);
+    border: 2px solid rgba(244, 67, 54, 0.9);
+    box-shadow: 0 8px 30px rgba(244, 67, 54, 0.12);
+    color: #ffdede;
+}
+
+.error-message h2 {
+    color: #ffb4b4;
+    margin-bottom: 10px;
+    font-family: 'TetrisFont', sans-serif;
+    text-shadow: 0 2px 6px rgba(255, 0, 1, 0.35);
+}
+
+.error-message p {
+    font-family: monospace;
+    font-size: 14px;
+    color: #dcdcdc;
+    opacity: 0.95;
+}
+
+
+/* Salle pleine — accents orange */
+
+.game-full {
+    background: linear-gradient(135deg, #402800 0%, #5a3a07 100%);
+    border: 2px solid rgba(255, 152, 0, 0.9);
+    color: #ffefcf;
+    box-shadow: 0 8px 30px rgba(255, 152, 0, 0.08);
+}
+
+
+/* En attente — accents bleus */
+
+.waiting-message {
+    background: linear-gradient(135deg, #03203c 0%, #103554 100%);
+    border: 2px solid rgba(33, 150, 243, 0.9);
+    color: #cfe9ff;
+    box-shadow: 0 8px 30px rgba(33, 150, 243, 0.06);
+}
+
+.waiting-message p:last-child {
+    font-family: monospace;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.03);
+    color: #e8f4ff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+    word-break: break-all;
+}
+
+
+/* Game over — mise en avant sombre + accent */
+
+.game-over {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #0b0b0b 0%, #303032 100%);
+    border: 3px solid rgba(255, 0, 1, 0.9);
+    color: #ffffff;
+    z-index: 1000;
+    box-shadow: 0 12px 40px rgba(255, 0, 1, 0.25);
+    animation: slideDown 0.45s cubic-bezier(.2, .9, .2, 1);
+    padding: 28px;
+    max-width: 720px;
+    width: min(95%, 720px);
+    margin: 0;
+    border-radius: 12px;
+}
+
+
+/* Animation slideDown (harmonisée) */
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.game-over h2 {
+    font-size: 2.4em;
+    margin-bottom: 12px;
+    font-family: 'TetrisFont', sans-serif;
+    color: #ffbcbc;
+    text-shadow: 0 4px 14px rgba(255, 0, 1, 0.25);
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+.game-over p {
+    margin: 10px 0;
+    font-weight: 600;
+    color: #f1dede;
+    text-shadow: 0 2px 6px rgba(255, 0, 1, 0.08);
+}
+
+
+/* Bouton Start — style cohérent avec les autres fichiers */
+
+.start-game-container {
+    text-align: center;
+    padding: 26px;
+    margin: 20px auto;
+    max-width: 560px;
+    background: linear-gradient(135deg, #5962e6 0%, #7a4bb0 100%);
+    border-radius: 12px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    animation: slideDown 0.45s ease-out;
+}
+
+.start-game-container p {
+    color: #ffffff;
+    font-size: 1.15em;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-family: 'TetrisFont', sans-serif;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.start-button {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 14px 38px;
+    font-size: 1.1em;
+    font-weight: 800;
+    border-radius: 40px;
+    cursor: pointer;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-family: 'TetrisFont', sans-serif;
+}
+
+.start-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    filter: brightness(1.03);
+}
+
+.start-button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+
+/* Badge Host — harmonisation */
+
+.host-badge {
+    background: linear-gradient(135deg, #ffd24a 0%, #ffb300 100%);
+    color: #222;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    margin-left: 10px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(255, 179, 0, 0.12);
+    font-family: 'TetrisFont', sans-serif;
+}
+
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .error-message,
+    .game-full,
+    .waiting-message,
+    .game-over,
+    .start-game-container {
+        margin: 12px;
+        padding: 16px;
+        max-width: calc(100% - 32px);
+    }
+    .game-over h2 {
+        font-size: 1.6em;
+    }
+    .start-button {
+        padding: 12px 26px;
+        font-size: 1em;
+    }
+}
