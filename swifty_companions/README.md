@@ -21,6 +21,17 @@ Swifty Companions est une application mobile Flutter réalisée dans le cadre du
 
 - Flutter et Dart installés.
 - Un compte 42 et une application OAuth configurée sur l'intra 42.
+- Pour compiler sur Android : JDK 17.
+
+### Compatibilité Java et Gradle
+
+La configuration Android utilise Android Gradle Plugin 8.1.2 et Gradle 8.2.1 (via le wrapper). Cette combinaison nécessite Java 17 pour exécuter Gradle. La cible Java 8 indiquée dans la configuration du projet ne change pas cette exigence : elle concerne le code compilé, pas la version du JDK utilisée par Gradle.
+
+Si plusieurs versions de Java sont installées, vérifiez celle utilisée par Flutter avec `flutter doctor -v`. Au besoin, configurez le chemin de votre JDK 17 :
+
+```bash
+flutter config --jdk-dir=/chemin/vers/jdk-17
+```
 
 ## Lancer le projet
 
