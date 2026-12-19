@@ -3,8 +3,9 @@ import '../models/user.dart';
 
 class HeaderInfo extends StatelessWidget {
   final User user;
+  final String token;
 
-  const HeaderInfo({super.key, required this.user});
+  const HeaderInfo({super.key, required this.user, required this.token});
 
   @override
   Widget build(BuildContext context) {
@@ -19,26 +20,23 @@ class HeaderInfo extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: 40.0,
-            backgroundImage: NetworkImage(user.imageUrl),
+            backgroundImage: user.imageUrl.isNotEmpty
+                ? NetworkImage(
+                    user.imageUrl,
+                    headers: {
+                      'Authorization': 'Bearer $token',
+                      'User-Agent': 'Mozilla/5.0',
+                      'Referer': 'https://42.fr',
+                    },
+                  )
+                : null,
+            onBackgroundImageError: user.imageUrl.isNotEmpty
+                ? (exception, stackTrace) {}
+                : null,
+            child: user.imageUrl.isEmpty
+                ? const Icon(Icons.person, size: 40.0)
+                : null,
           ),
-          //Infos 
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 10.0),
-                  child: Text(
-                    "Login: ${user.login}",
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14.0,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue.shade900,
-                    ),
-                  ),
-                ),
                 const SizedBox(height: 4.0),
                 Padding(
                   padding: const EdgeInsets.only(left: 10.0),

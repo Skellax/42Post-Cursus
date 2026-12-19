@@ -1,16 +1,57 @@
-# swifty_companions
+# Swifty Companions
 
-A new Flutter project.
+Swifty Companions est une application mobile Flutter réalisée dans le cadre du cursus 42. Elle permet de rechercher un étudiant à partir de son login 42 et de consulter les informations de son profil.
 
-## Getting Started
+## Fonctionnalités
 
-This project is a starting point for a Flutter application.
+- Connexion à l'API de 42 avec OAuth.
+- Recherche d'un profil par login.
+- Affichage des informations principales : photo, email, campus, portefeuille et niveau.
+- Visualisation des compétences sous forme de radar et de barres de progression.
+- Consultation des projets réussis ou échoués et de leurs notes.
+- Renouvellement du jeton d'accès lorsqu'il expire.
 
-A few resources to get you started if this is your first Flutter project:
+## Captures d'écran
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+| Recherche d'un étudiant | Profil et compétences | Projets |
+| --- | --- | --- |
+| ![Écran de recherche](capture/capture.png) | ![Profil et compétences](capture/capture2.png) | ![Liste des projets](capture/capture3.png) |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Prérequis
+
+- Flutter et Dart installés.
+- Un compte 42 et une application OAuth configurée sur l'intra 42.
+
+## Lancer le projet
+
+1. Récupérer le projet et installer ses dépendances :
+
+   ```bash
+   git clone https://github.com/Skellax/42Post-Cursus.git
+   cd 42Post-Cursus/swifty_companions
+   flutter pub get
+   ```
+
+2. Créer un fichier `.env` à la racine du projet avec les identifiants de votre application OAuth :
+
+   ```env
+   CLIENT_ID=votre_client_id
+   CLIENT_SECRET=votre_client_secret
+   REDIRECT_URI=votre_redirect_uri
+   ```
+
+   La `REDIRECT_URI` doit correspondre à celle déclarée dans la configuration OAuth de 42.
+
+3. Démarrer l'application sur un émulateur ou un appareil connecté :
+
+   ```bash
+   flutter run
+   ```
+
+Ne partagez pas votre fichier `.env` et ne publiez pas vos identifiants OAuth dans le dépôt.
+
+## Technologies
+
+- Flutter / Dart
+- API de l'intra 42
+- OAuth 2.0
